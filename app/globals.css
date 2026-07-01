@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --bs-sky: #afd9e8;
+  --bs-sky-light: #e4f3f8;
+  --bs-cream: #fdf8ee;
+  --bs-gold: #d9a949;
+  --bs-navy: #2f6e94;
+  --bs-cloud: #ffffff;
+}
+
+@theme inline {
+  --color-bs-sky: var(--bs-sky);
+  --color-bs-sky-light: var(--bs-sky-light);
+  --color-bs-cream: var(--bs-cream);
+  --color-bs-gold: var(--bs-gold);
+  --color-bs-navy: var(--bs-navy);
+  --color-bs-cloud: var(--bs-cloud);
+  --font-script: var(--font-caveat);
+  --font-display: var(--font-baloo);
+  --font-body: var(--font-quicksand);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(120% 100% at 15% 0%, var(--bs-sky-light) 0%, var(--bs-sky) 55%, #8fc6dc 100%);
+  color: var(--bs-navy);
+  font-family: var(--font-body), sans-serif;
+  min-height: 100vh;
+}
+
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.torn-card {
+  border-radius: 22px 28px 24px 30px / 28px 22px 30px 24px;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 12px 2px rgba(217, 169, 73, 0.35), 0 0 0 0 rgba(217, 169, 73, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 34px 10px rgba(217, 169, 73, 0.7), 0 0 0 6px rgba(217, 169, 73, 0.12);
+  }
+}
+
+.glow-pulse {
+  animation: glow-pulse 3.4s ease-in-out infinite;
+}
+
+@keyframes glow-pulse-navy {
+  0%,
+  100% {
+    box-shadow: 0 0 12px 2px rgba(47, 110, 148, 0.4), 0 0 0 0 rgba(47, 110, 148, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 34px 10px rgba(47, 110, 148, 0.75), 0 0 0 6px rgba(47, 110, 148, 0.15);
+  }
+}
+
+.glow-pulse-navy {
+  animation: glow-pulse-navy 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

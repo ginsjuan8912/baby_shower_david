@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(Get-Content \"C:\\\\Users\\\\ginsj\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--BabyShower\\\\94abf20e-8759-4980-b243-771dccea2dbc\\\\tasks\\\\b1sfiy0r3.output\" -Wait)",
+      "Bash(Select-String -Pattern \"Ready|Error|error|localhost\" --SimpleMatch)",
+      "Bash(Test-Path \"C:\\\\BabyShower\\\\.env.local\")",
+      "Bash(Get-Content \"C:\\\\BabyShower\\\\.env.local\")",
+      "Bash(node *)",
+      "Bash(npm install *)",
+      "Bash(New-Item -ItemType Directory -Force \"C:\\\\BabyShower\\\\lib\\\\firebase\")",
+      "Bash(taskkill /F /IM node.exe)",
+      "Bash(taskkill /PID 2484 /F)",
+      "PowerShell(Stop-Process *)",
+      "Bash(git init *)",
+      "Bash(git remote *)",
+      "Bash(git add *)"
+    ]
+  }
+}
